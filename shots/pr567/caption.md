@@ -17,7 +17,7 @@ the bar has a New folder button: 0
 burst mkdir x7 at 110ms
 names after: ["Other.png","Trip-01.png","Trip-02.png","Trip-03.png"]
 the folder now holds: ["Other.png","Trip-01.png","Trip-02.png","Trip-03.png"]
-shot before-folder.png clip={"x":0,"y":60,"width":900,"height":340}
+shot before-folder.png
 page problems: []
 ```
 
@@ -35,16 +35,16 @@ shot after-mkdir-sheet.png
 burst mkdir x7 at 110ms
 names after: ["Other.png"]
 the folder now holds: ["Other.png","Trip"]
-shot after-folder.png clip={"x":0,"y":60,"width":900,"height":340}
-clip after-mkdir.gif 101262 bytes
+shot after-folder.png
+clip after-mkdir.gif 92435 bytes
 page problems: []
 ```
 
 ## Files this run made
 
-- before-select-bar.png (10086 bytes)
-- before-folder.png (105830 bytes)
-- after-select-bar.png (11362 bytes)
-- after-mkdir-sheet.png (136207 bytes)
-- after-folder.png (43125 bytes)
-- after-mkdir.gif (101262 bytes)
+- before-select-bar.png (10099 bytes)
+- before-folder.png (192441 bytes)
+- after-select-bar.png (11359 bytes)
+- after-mkdir-sheet.png (136140 bytes)
+- after-folder.png (83407 bytes)
+- after-mkdir.gif (92435 bytes)
