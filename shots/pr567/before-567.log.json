@@ -1,0 +1,16 @@
+[
+ "build: /home/coder/tmp/base-shots/e5e13bd/build/bin/linux/amd64/gowebserver",
+ "flags: [\"-write.enabled\",\"-write.delete.enabled\",\"-write.rename.enabled\"]",
+ "items shown: [\"Beach\",\"Other.png\",\"Trip-01.png\",\"Trip-02.png\",\"Trip-03.png\"]",
+ "the folder menu offers: [\"Move to trash\",\"Select\"]",
+ "shot before-folder-menu.png clip={\"x\":656,\"y\":288,\"width\":208,\"height\":108}",
+ "picked the tile Trip-01.png",
+ "picked the tile Trip-02.png",
+ "picked the tile Trip-03.png",
+ "the bar offers: [\"all\",\"clear\",\"trash\",\"rename\",\"done\",\"all\",\"clear\",\"trash\",\"rename\",\"done\"]",
+ "shot before-select-bar.png clip={\"x\":30,\"y\":51,\"width\":1205,\"height\":70}",
+ "shot before-select-page.png",
+ "the bar has a New folder button: 0",
+ "shot before-folder.png",
+ "page problems: []"
+]
