@@ -5,7 +5,7 @@ in the same Chromium at 1280x800, over the same folder of five items
 (`Beach`, `Other.png`, `Trip-01.png`, `Trip-02.png`, `Trip-03.png`), with the
 same clicks: open the select mode, pick the three `Trip` photos. main is
 `e5e13bd` (`-write.enabled -write.delete.enabled -write.rename.enabled`); the
-branch is `a6f0b54` (the same flags plus `-write.mkdir.enabled`). What each
+branch is `85f2928` (the same flags plus `-write.mkdir.enabled`). What each
 page answered is in `before-567.log.json` and `after-567.log.json` here.
 
 | file | what it shows |
