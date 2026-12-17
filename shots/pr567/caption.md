@@ -1,50 +1,22 @@
-# pr567: New folder from a selection
+# PR #567 - the selection into a new folder
 
-Frames captured by /home/coder/tmp/cap/cap.js: one script, run once per
-build against the same fixture folder, Chromium at 1280x800. "main" is the
-build of main at 5c2b401, the base every one of these pull requests sits on.
-The log under each heading is what that run reported, unedited.
+Both sides were driven by the same script (`/home/coder/tmp/cap/cap.js 567`),
+in the same Chromium at 1280x800, over the same folder of five items
+(`Beach`, `Other.png`, `Trip-01.png`, `Trip-02.png`, `Trip-03.png`), with the
+same clicks: open the select mode, pick the three `Trip` photos. main is
+`e5e13bd` (`-write.enabled -write.delete.enabled -write.rename.enabled`); the
+branch is `a6f0b54` (the same flags plus `-write.mkdir.enabled`). What each
+page answered is in `before-567.log.json` and `after-567.log.json` here.
 
-## main
-
-```
-picked the tile Trip-01.png
-picked the tile Trip-02.png
-picked the tile Trip-03.png
-the bar offers: ["all","clear","trash","done","all","clear","trash","done"]
-shot before-select-bar.png clip={"x":30,"y":52,"width":1205,"height":70}
-the bar has a New folder button: 0
-burst mkdir x7 at 110ms
-names after: ["Other.png","Trip-01.png","Trip-02.png","Trip-03.png"]
-the folder now holds: ["Other.png","Trip-01.png","Trip-02.png","Trip-03.png"]
-shot before-folder.png
-page problems: []
-```
-
-## this branch
-
-```
-picked the tile Trip-01.png
-picked the tile Trip-02.png
-picked the tile Trip-03.png
-the bar offers: ["all","clear","trash","mkdir","done","all","clear","trash","mkdir","done"]
-shot after-select-bar.png clip={"x":30,"y":52,"width":1205,"height":70}
-the bar has a New folder button: 1
-the sheet suggests: Trip
-shot after-mkdir-sheet.png
-burst mkdir x7 at 110ms
-names after: ["Other.png"]
-the folder now holds: ["Other.png","Trip"]
-shot after-folder.png
-clip after-mkdir.gif 92435 bytes
-page problems: []
-```
-
-## Files this run made
-
-- before-select-bar.png (10099 bytes)
-- before-folder.png (192441 bytes)
-- after-select-bar.png (11359 bytes)
-- after-mkdir-sheet.png (136140 bytes)
-- after-folder.png (83407 bytes)
-- after-mkdir.gif (92435 bytes)
+| file | what it shows |
+| --- | --- |
+| `before-folder-menu.png` | main: the folder `Beach`'s menu - Move to trash, Select. No rule names a folder, so nothing names it. |
+| `after-folder-menu.png` | the branch: the same menu with Rename between them, because a folder's name can be typed. |
+| `before-select-bar.png` | main's select bar over three photos: Select all, Clear, Trash, Rename, Done. |
+| `after-select-bar.png` | the branch's bar: the same plus New folder. |
+| `before-select-page.png`, `after-select-page.png` | the whole page at that moment, three tiles chosen. |
+| `after-bundling.png` | one click after New folder: the new row springs into the list under `Beach` and its three pictures are in its filmstrip - that's where the chosen tiles went. |
+| `after-bundling.gif` | the move itself, 20 frames of the clip above, from the click to the name field open: the photos fly out of the Photos grid and into the new row's strip, which pops as they land. |
+| `after-typed-name.png` | the row's name as a field in place, `holiday` typed over the suggested `Trip`, the strip still holding what moved. |
+| `before-folder.png` | main after the same clicks: the four items are where they were (no New folder to click). |
+| `after-folder.png` | the branch after Enter: the list holds `Beach`, `holiday`, `Other.png`, and the folder on disk holds the three `Trip` photos. |
