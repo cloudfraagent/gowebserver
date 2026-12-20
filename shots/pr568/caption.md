@@ -56,11 +56,39 @@ join are the same moment (`now-list.gif`'s last two seconds).
 
 ## The drop itself, main against the branch
 
-Older frames, from the first version of this pull request: the folder page with
-a file held over it, and after the drops, on `main` at 5c2b401 and on the
-branch. `before-dropped.png`, `before-clash.png` and `before-drag-over.png` are
-byte for byte the same file (23,816 bytes): `main` has no drop target and
-nothing changes. `after-drag-over.png` is the branch's drop target, which is
-still what it draws. The `after-dropped.png`, `after-clash.png` and
-`after-drop.gif` of that run show the staged upload this branch has since
-removed; `now-*` above is how the same drops look now.
+`/home/coder/tmp/cap/cap.js 568`, once per build, same fixture folder, same
+gesture (a real `DataTransfer` carrying a real clip, dispatched at `body`),
+Chromium at 1280x800, `after-*` at `deviceScaleFactor 2` and scaled back to
+1240 px wide so the pair lines up:
+
+```
+GOWEBSERVER=<main at 5c2b401>            OUT=... LABEL=before node cap.js 568
+GOWEBSERVER=<this branch, 61aa175> OUT=... LABEL=after  node cap.js 568
+```
+
+`before-dropped.png`, `before-clash.png` and `before-drag-over.png` are byte
+for byte the same file (81,654 bytes): `main` has no drop target and nothing
+changes. The `after-*` frames and `after-drop.gif` are re-shot from the branch
+as it stands, so they show the file joining at once and being posted up, not
+the staged upload this branch removed. What both runs read off their own pages
+and folders, from their `*-568.log.json`:
+
+```
+main         what the page offers for a drop:
+             {"dropTarget":0,"shown":0,"fileInput":0}
+             the folder holds: ["clip-0.webm","sea-clip.webm"]
+             the page shows:   ["clip-0.webm","sea-clip.webm"]
+this branch  what the page offers for a drop:
+             {"dropTarget":1,"shown":1,"words":"Drop files to add them here","fileInput":0}
+             the folder holds: [".gowebserver","clip-0.webm","sea-clip.webm","sea-clip_1.webm"]
+             the page shows:   ["clip-0.webm","sea-clip.webm","sea-clip_1.webm"]
+             after the clash the folder holds:
+             [".gowebserver","clip-0.webm","sea-clip.webm","sea-clip_1.webm","sea-clip_2.webm"]
+             and the page shows: the same four
+             page problems: []
+```
+
+`.gowebserver` is in the folder listing of the branch because that is where the
+spool sits (`cap.js` reads the directory itself); after each upload its own
+`staging/ID` directory is gone, and what is left is the empty hidden folder the
+server makes at start.
