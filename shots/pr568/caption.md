@@ -19,17 +19,21 @@ PATH=.../node-v22.21.1-linux-x64/bin PATH=$PATH \
 ```
 
 Chromium 5 tests, 5 pass. Every file here of the `now-` names came out of that
-run; the GIFs are its frames at 10-12 fps, 900 px wide.
+run; the GIFs are its frames at 10-12 fps, 900 px wide. A drop is 400 kB of
+text (`chilly.txt`) or 1.2 MB of a photo (`aaa-hotel.jpg`), so at 300 kB/s the
+meter spends several seconds on its way up and the frames catch it there. Each
+upload test gets its own page (`p.reload()`) and its own hold of the `?upload`
+route, so the in-flight state it asserts is the one it started.
 
 | file | what it is |
 | --- | --- |
-| `now-list.gif` | one drop into the file list, all of it: the row opening between charlie.txt and delta.txt, the rows below sliding down for it, the meter climbing from the bottom, then the entry posted up into its place and the card reading "Added to this folder" |
-| `now-midfill.png` | the same drop half way: `Sending 66%` in the row and in the card, the meter two thirds up the row |
+| `now-list.gif` | one drop into the file list, all of it: the row opening between charlie.txt and delta.txt, the rows below sliding down for it, the meter climbing from the bottom, then the entry posted up into its place and the card reading "Added to this folder" (17 frames) |
+| `now-midfill.png` | the same drop half way: the words in the row and in the card the same, the meter part way up the row |
 | `now-solid.png` | after it landed: a row like any other file's, with its link and its size |
-| `now-tiles.gif` | a photo dropped on the photos: the tile springs in first among the two, the photos beside it make room, its meter fills from the bottom |
-| `now-glyph.png` | that tile, close: the folder's own photo icon as the stand-in, the meter at 71% |
-| `now-tiles-cancel.gif` | the same tile's Cancel: the tile shrinks away and the grid closes back over its place |
-| `now-batches.gif` | two drops at once: four skeletons held together, the second batch's `echo.txt` joining as `echo_1.txt` because the folder already has that name, nothing refused |
+| `now-tiles.gif` | a photo dropped on the photos: the tile springs in first among the two, the photos beside it make room, its meter fills from the bottom (18 frames) |
+| `now-tile-fill.png` | that tile part way up: the folder's own photo icon as the stand-in, drawn as an outline like the page's other icons, its meter climbing behind it |
+| `now-tiles-cancel.gif` | the same tile's Cancel: the tile shrinks away and the grid closes back over its place (8 frames) |
+| `now-batches.gif` | two drops at once: four skeletons held together, the second batch's `echo.txt` joining as `echo_1.txt` because the folder already has that name, nothing refused (20 frames) |
 | `now-refused.png` | a file the server won't take (60 kB against `-write.upload.maxbytes=1000`): the row keeps its place, red, `big` in words, until the panel closes |
 
 ## Before the review's fixes
